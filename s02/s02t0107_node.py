@@ -9,8 +9,8 @@ class Node:
          current=self.head
          value=current.data
          current=current.next
-         yield value    
-
+         yield value
+def main():
 # Testear nuestra clase nodo
 node_01 = Node("eggs")
 node_02 = Node("ham")
@@ -23,8 +23,8 @@ node_03 = Node("bacon")
 
 
 # Enlazando los nodos
-node_01.next = node_02
-node_02.next = node_03
+#node_01.next = node_02
+#node_02.next = node_03
 
 #print("🔗 NODES ENLAZADOS 🔗")
 #print(f"Node 01: D:{node_01.data} - N:{node_01.next}")
@@ -43,3 +43,4 @@ def main():
 if __name__ == "__main__":
    main()
 #main()
+ 
