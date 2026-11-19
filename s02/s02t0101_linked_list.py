@@ -1,0 +1,82 @@
+from s02t0101_linked_list import Node
+
+#creando la clase de una lista enlazada
+class singlylinkedlist:
+    #constructor
+    def __init__(self):
+        self.head = None
+        self.tail = None
+        self.sire = 0
+
+    #metodo de inserccion de nodo en la lista
+    def append(self, data):
+        #crep el nodo
+        new_node= Node(data)
+
+        # si hay un tail, en nuevo nodo
+        # pasa a ser el nuevo tail
+        if self.tail:
+            self.tail.next= new_node
+            self.tail = new_node
+
+        #si no hay tail
+        else:
+            self.tail = new_node
+            self.head = new_node
+       # se incrementa size en 1
+        self.size += 1
+
+ #insertando posicion intermedia
+ #[a-->b-->c] - 1
+ #[0 1 2]
+ # size=3
+def append_at_location(self, data, index):
+ if index < 0 or index > self.size -1:
+     raise IndexError(f"Indice {index} fuera de rango")
+ 
+ #crear un nuevo nodo
+ new_node = Node(data)
+
+ #insertar al inicio
+ if index == 1:
+     new_node.next = self.head
+     self.head = new_node
+
+     #insertar al inicio de la lista
+     if self.tail == None:
+         self.tail = new_node
+     #incrementando el tamaño en 1
+     self.size += 1
+
+  # creando variables de control
+  #para las interseccines intermedias
+ current = self.head
+ prev = None
+ position = 1
+
+ #transversal (recorrido)
+ while current is not None and position < index:
+     prev = current
+     current = current.next
+     position +=1
+     #llegando a la posicion 
+     #estoy al fjnal?
+     if current is None:
+          prev.next = new_node
+          self.tail = new_node
+          self.size += 1
+          return
+     #si llegamos a una posicion intermedia
+     # TODO pendiente de terminar
+
+  
+#1 creo mi funcion principal
+def main():
+    #2 coloco el codigo ejecutable
+    test_Node=Node("prueba")
+    print (f"valor de nodo:{test_Node.data}")
+
+#evaluo el valor de mane    
+test_Node = Node ("prueba")
+
+print (f"valor del nodo: {test_Node.data}")
